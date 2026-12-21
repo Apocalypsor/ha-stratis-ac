@@ -17,6 +17,10 @@ dev = [
 
 [tool.uv]
 package = false
+# pytest-homeassistant-custom-component 0.13.375 (HA 2026.10.4) patches
+# habluetooth.util.recover_adapter, which habluetooth 10 removed. Drop this cap
+# once the test plugin no longer patches that attribute.
+constraint-dependencies = ["habluetooth<10"]
 
 [tool.pytest.ini_options]
 addopts = "-q"
